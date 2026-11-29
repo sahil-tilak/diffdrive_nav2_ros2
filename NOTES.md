@@ -141,4 +141,6 @@ Caveats:
 - Also repeated, not counted (added Nov 27, before calibration): Gazebo does not start; detector or tracker dies; no box pose, robot pose, goal server or box start service; box start refused or not answered; recorder crashes or times out; no map->base_footprint TF; wrong layer mode; contact detection not working; analysis fails.
 - Pass: the plugin helps if ON has at most 1 contact and OFF has at least 3. Anything else is inconclusive.
 - Supporting measure: median closest robot-box distance, ON vs OFF.
-- Known bias, stated now: false wall tracks exist only with the layer ON and work against it.
+- Known bias, stated now: false wall tracks appear in both modes but can only affect driving with the layer ON, so they work against it.
+- Calibration (Nov 29): delay 0.0 frozen. OFF conflict 3/3 (abCal0_01: contact, 0.352 m; abCal0_02: contact, 0.363 m; abCal0_03: contact, 0.370 m; centre-to-centre).
+- Run order: alternate ON and OFF, starting with ON (added before the real runs).
