@@ -144,3 +144,26 @@ Caveats:
 - Known bias, stated now: false wall tracks appear in both modes but can only affect driving with the layer ON, so they work against it.
 - Calibration (Nov 29): delay 0.0 frozen. OFF conflict 3/3 (abCal0_01: contact, 0.352 m; abCal0_02: contact, 0.363 m; abCal0_03: contact, 0.370 m; centre-to-centre).
 - Run order: alternate ON and OFF, starting with ON (added before the real runs).
+
+### Result (Nov 29): 10 runs, delay 0.0, all valid, none repeated
+| Run | Mode | Result | Contact | Closest distance (m) | Run time (sim s) | Box delay (sim s) | Stops |
+|---|---|---|---|---|---|---|---|
+| abT_01_on_01_on | ON | cancelled by contact | yes | 0.333 | 11.20 | 0.050 | 0 |
+| abT_02_off_01_off | OFF | cancelled by contact | yes | 0.379 | 3.30 | 0.100 | 0 |
+| abT_03_on_01_on | ON | succeeded | none detected | 0.473 | 32.50 | 0.000 | 0 |
+| abT_04_off_01_off | OFF | cancelled by contact | yes | 0.394 | 3.25 | 0.050 | 0 |
+| abT_05_on_01_on | ON | cancelled by contact | yes | 0.356 | 10.40 | 0.000 | 0 |
+| abT_06_off_01_off | OFF | cancelled by contact | yes | 0.368 | 3.35 | 0.100 | 0 |
+| abT_07_on_01_on | ON | succeeded | none detected | 0.483 | 12.90 | 0.050 | 0 |
+| abT_08_off_01_off | OFF | cancelled by contact | yes | 0.388 | 3.25 | 0.000 | 0 |
+| abT_09_on_01_on | ON | succeeded | none detected | 0.713 | 20.60 | 0.000 | 0 |
+| abT_10_off_01_off | OFF | cancelled by contact | yes | 0.384 | 3.25 | 0.050 | 0 |
+
+Verdict: inconclusive under the pre-set rule (ON 2/5 contacts, OFF 5/5).
+Median closest distance (centre-to-centre): ON 0.473 m, OFF 0.384 m. Contact ends the run, so contact runs only cover the drive up to about that moment.
+Contact = moving box touching the robot (gz TouchPlugin). Headless runs; other collisions not checked.
+
+Post-hoc observations (after seeing the data):
+- First crossing (until the box first turns, about 8.1 s): contact in 0/5 ON runs vs 5/5 OFF runs.
+- Both ON contacts came after the box turned around, with the robot nearly stopped in its path. The last wide global plans went toward the side the box was moving to.
+- Non-box tracks (ON runs; positions not checked for OFF): only at the south end of the partition, early (last seen by 2.7 s). The tracks and their 3 s predictions stayed at least 0.68 m from the driven path.
