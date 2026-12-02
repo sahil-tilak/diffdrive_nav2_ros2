@@ -164,6 +164,6 @@ Median closest distance (centre-to-centre): ON 0.473 m, OFF 0.384 m. Contact end
 Contact = moving box touching the robot (gz TouchPlugin). Headless runs; other collisions not checked.
 
 Post-hoc observations (after seeing the data):
-- First crossing (until the box first turns, about 8.1 s): contact in 0/5 ON runs vs 5/5 OFF runs.
+- First crossing (until the box first turns, about 8.1 s): contact in 0/5 ON runs vs 5/5 OFF runs. In all 5 ON runs the robot had not yet got past the box's line (max x 0.93; box at x = 1.5).
 - Both ON contacts came after the box turned around, with the robot nearly stopped in its path. The last wide global plans went toward the side the box was moving to.
 - Non-box tracks (ON runs; positions not checked for OFF): only at the south end of the partition, early (last seen by 2.7 s). The tracks and their 3 s predictions stayed at least 0.68 m from the driven path.
